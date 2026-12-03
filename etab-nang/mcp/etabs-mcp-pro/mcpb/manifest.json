@@ -1,0 +1,78 @@
+{
+    "manifest_version":  "0.4",
+    "name":  "etabs-mcp",
+    "display_name":  "ETABS MCP Server",
+    "version":  "2.3.1",
+    "description":  "MCP server for CSI ETABS via the ETABS COM API",
+    "long_description":  "Servidor MCP para CSI ETABS mediante la API COM oficial. Permite crear y modificar modelos, definir cargas, ejecutar el analisis, extraer resultados y correr diseno estructural desde un agente de IA. Incluye 47 skills y ejecucion de codigo en sandbox.",
+    "author":  {
+                   "name":  "etabs-mcp contributors"
+               },
+    "server":  {
+                   "type":  "binary",
+                   "entry_point":  "etabs-mcp.exe",
+                   "mcp_config":  {
+                                      "command":  "${__dirname}/etabs-mcp.exe",
+                                      "args":  [
+
+                                               ]
+                                  }
+               },
+    "tools":  [
+                  {
+                      "name": "get_model_geometry",
+                      "description": "Read point, frame, area, opening and story geometry through COM, without any desktop access."
+                  },
+                  {
+                      "name": "render_model_view",
+                      "description": "Return 3D, plan or elevation PNG drawings generated from API geometry. No screen capture, mouse, keyboard or window access."
+                  },
+                  {
+                      "name":  "discover_api",
+                      "description":  "Discover available API guidance and skills. Call this first before using other etabs-mcp tools."
+                  },
+                  {
+                      "name":  "read_skills",
+                      "description":  "Read one or more skills by name. Each skill provides domain-specific guidance (geometry, loads, analysis, results, design)."
+                  },
+                  {
+                      "name":  "list_instances",
+                      "description":  "List all running ETABS instances with alias, PID, file path, and version."
+                  },
+                  {
+                      "name":  "get_status",
+                      "description":  "Check the connection to ETABS. Returns connection state, version, model path, and lock status."
+                  },
+                  {
+                      "name": "prepare_session",
+                      "description": "Open ETABS and prepare a saved empty model through COM without computer-use. New models use a separate ETABS process and a unique file."
+                  },
+                  {
+                      "name": "search_docs",
+                      "description": "Search the installed ETABS API contracts and Python calling conventions."
+                  },
+                  {
+                      "name":  "execute_code",
+                      "description":  "Execute Python code in a sandbox against the ETABS COM API. The pre-connected \u0027model\u0027 variable is SapModel. Last expression or explicit \u0027result = ...\u0027 is returned."
+                  }
+              ],
+    "tools_generated":  false,
+    "keywords":  [
+                     "etabs",
+                     "structural",
+                     "engineering",
+                     "csi",
+                     "building",
+                     "com"
+                 ],
+    "license":  "MIT",
+    "compatibility":  {
+                          "claude_desktop":  "\u003e=0.10.0",
+                          "platforms":  [
+                                            "win32"
+                                        ],
+                          "runtimes":  {
+
+                                       }
+                      }
+}
